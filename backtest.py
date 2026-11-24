@@ -269,6 +269,8 @@ def score(gw: int, min_price: float = 0.0, partial: bool = False):
             "conceded": real[pid]["conceded"],
             "pen_saves": real[pid]["pen_saves"],
             "clean_sheet": real[pid]["clean_sheet"],
+            # carried from the snapshot, where the fingerprint is stamped
+            "model": r.get("model", ""),
         })
 
     out = os.path.join(HIST_DIR, f"gw{gw:02d}_scored.csv")
@@ -422,7 +424,8 @@ def report(model: str | None = None, current_only: bool = False):
                                           encoding="utf-8"))]
         played = [r for r in rows if r["minutes"] > 0]
         gw = fn[2:4]
-        stamp = next((r["model"] for r in rows if r.get("model")), None)
+        stamp = (next((r["model"] for r in rows if r.get("model")), None)
+                 or _model_of(int(gw)))
         if want and stamp != want:
             skipped.append((gw, stamp or "unstamped"))
             continue

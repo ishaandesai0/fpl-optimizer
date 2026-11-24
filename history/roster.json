@@ -2,9 +2,9 @@
  "1": {
   "name": "Raya",
   "team": 1,
-  "cost": 62,
-  "status": "a",
-  "news": ""
+  "cost": 63,
+  "status": "d",
+  "news": "Shoulder injury - 50% chance of playing"
  },
  "2": {
   "name": "Arrizabalaga",
@@ -65,7 +65,7 @@
  "10": {
   "name": "White",
   "team": 1,
-  "cost": 54,
+  "cost": 53,
   "status": "a",
   "news": ""
  },
@@ -81,7 +81,7 @@
   "team": 1,
   "cost": 94,
   "status": "i",
-  "news": "Thigh injury - Unknown return date"
+  "news": "Thigh injury - Expected back 20 Dec"
  },
  "13": {
   "name": "Rice",
@@ -129,15 +129,15 @@
   "name": "Zubimendi",
   "team": 1,
   "cost": 52,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Hamstring injury - Unknown return date"
  },
  "20": {
   "name": "Dowman",
   "team": 1,
-  "cost": 53,
-  "status": "s",
-  "news": "Suspended until 29 Nov"
+  "cost": 52,
+  "status": "a",
+  "news": ""
  },
  "22": {
   "name": "Nwaneri",
@@ -184,7 +184,7 @@
  "31": {
   "name": "Konsa",
   "team": 1,
-  "cost": 48,
+  "cost": 49,
   "status": "a",
   "news": ""
  },
@@ -220,8 +220,8 @@
   "name": "Cash",
   "team": 2,
   "cost": 43,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Concussion - 75% chance of playing"
  },
  "33": {
   "name": "Mings",
@@ -255,8 +255,8 @@
   "name": "Lindelöf",
   "team": 2,
   "cost": 45,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Illness - 75% chance of playing"
  },
  "38": {
   "name": "A.García",
@@ -275,7 +275,7 @@
  "41": {
   "name": "Buendía",
   "team": 2,
-  "cost": 59,
+  "cost": 58,
   "status": "a",
   "news": ""
  },
@@ -289,14 +289,14 @@
  "45": {
   "name": "McGinn",
   "team": 2,
-  "cost": 54,
+  "cost": 55,
   "status": "a",
   "news": ""
  },
  "46": {
   "name": "Barkley",
   "team": 2,
-  "cost": 50,
+  "cost": 49,
   "status": "a",
   "news": ""
  },
@@ -380,7 +380,7 @@
  "166": {
   "name": "N.Jackson",
   "team": 2,
-  "cost": 71,
+  "cost": 73,
   "status": "a",
   "news": ""
  },
@@ -401,7 +401,7 @@
  "597": {
   "name": "Suzuki",
   "team": 2,
-  "cost": 50,
+  "cost": 51,
   "status": "a",
   "news": ""
  },
@@ -423,8 +423,8 @@
   "name": "Wan-Bissaka",
   "team": 2,
   "cost": 45,
-  "status": "d",
-  "news": "Hamstring injury - 50% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "618": {
   "name": "Goretzka",
@@ -508,7 +508,7 @@
   "team": 3,
   "cost": 49,
   "status": "i",
-  "news": "Thigh injury - Expected back 31 Oct"
+  "news": "Thigh injury - Unknown return date"
  },
  "64": {
   "name": "Smith",
@@ -541,7 +541,7 @@
  "68": {
   "name": "Tavernier",
   "team": 3,
-  "cost": 67,
+  "cost": 68,
   "status": "a",
   "news": ""
  },
@@ -562,7 +562,7 @@
  "71": {
   "name": "Cook",
   "team": 3,
-  "cost": 50,
+  "cost": 49,
   "status": "a",
   "news": ""
  },
@@ -618,7 +618,7 @@
  "79": {
   "name": "Evanilson",
   "team": 3,
-  "cost": 65,
+  "cost": 66,
   "status": "a",
   "news": ""
  },
@@ -682,8 +682,8 @@
   "name": "Collins",
   "team": 4,
   "cost": 54,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Knee injury - Expected back 2 Dec"
  },
  "85": {
   "name": "Van den Berg",
@@ -724,8 +724,8 @@
   "name": "Hickey",
   "team": 4,
   "cost": 45,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Hamstring injury - Expected back 2 Dec"
  },
  "92": {
   "name": "Ji-soo",
@@ -737,7 +737,7 @@
  "93": {
   "name": "Schuster",
   "team": 4,
-  "cost": 45,
+  "cost": 44,
   "status": "a",
   "news": ""
  },
@@ -758,7 +758,7 @@
  "96": {
   "name": "Damsgaard",
   "team": 4,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -787,8 +787,8 @@
   "name": "Carvalho",
   "team": 4,
   "cost": 50,
-  "status": "i",
-  "news": "Knock - Expected back 23 Nov"
+  "status": "a",
+  "news": ""
  },
  "102": {
   "name": "Yarmoliuk",
@@ -801,8 +801,8 @@
   "name": "Dasilva",
   "team": 4,
   "cost": 48,
-  "status": "d",
-  "news": "Hamstring injury - 25% chance of playing"
+  "status": "i",
+  "news": "Hamstring injury - Unknown return date"
  },
  "105": {
   "name": "Anthony",
@@ -835,7 +835,7 @@
  "565": {
   "name": "M.Sangaré",
   "team": 4,
-  "cost": 54,
+  "cost": 53,
   "status": "a",
   "news": ""
  },
@@ -870,14 +870,14 @@
  "109": {
   "name": "Verbruggen",
   "team": 5,
-  "cost": 46,
+  "cost": 47,
   "status": "a",
   "news": ""
  },
  "111": {
   "name": "Steele",
   "team": 5,
-  "cost": 40,
+  "cost": 39,
   "status": "a",
   "news": ""
  },
@@ -927,8 +927,8 @@
   "name": "Costinha",
   "team": 5,
   "cost": 45,
-  "status": "a",
-  "news": ""
+  "status": "s",
+  "news": "Suspended until 2 Dec"
  },
  "120": {
   "name": "Svoboda",
@@ -942,7 +942,7 @@
   "team": 5,
   "cost": 59,
   "status": "i",
-  "news": "Hamstring injury - Expected back 22 Nov"
+  "news": "Hamstring injury - Expected back 2 Dec"
  },
  "122": {
   "name": "Minteh",
@@ -968,7 +968,7 @@
  "125": {
   "name": "Georginio",
   "team": 5,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -982,7 +982,7 @@
  "127": {
   "name": "Gomez",
   "team": 5,
-  "cost": 50,
+  "cost": 51,
   "status": "a",
   "news": ""
  },
@@ -1024,16 +1024,16 @@
  "134": {
   "name": "Oriola",
   "team": 5,
-  "cost": 44,
+  "cost": 43,
   "status": "a",
   "news": ""
  },
  "135": {
   "name": "Yohanna",
   "team": 5,
-  "cost": 48,
+  "cost": 47,
   "status": "i",
-  "news": "Unspecified injury - Expected back 22 Nov"
+  "news": "Unspecified injury - Unknown return date"
  },
  "137": {
   "name": "Tzimas",
@@ -1045,7 +1045,7 @@
  "138": {
   "name": "Kostoulas",
   "team": 5,
-  "cost": 58,
+  "cost": 57,
   "status": "a",
   "news": ""
  },
@@ -1060,8 +1060,8 @@
   "name": "Struijk",
   "team": 5,
   "cost": 49,
-  "status": "i",
-  "news": "Hamstring injury - Expected back 8 Nov"
+  "status": "a",
+  "news": ""
  },
  "504": {
   "name": "Vuskovic",
@@ -1088,15 +1088,15 @@
   "name": "Yalcouyé",
   "team": 5,
   "cost": 44,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Unspecified injury - Unknown return date"
  },
  "614": {
   "name": "Hadjam",
   "team": 5,
   "cost": 45,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Unspecified injury - 75% chance of playing"
  },
  "624": {
   "name": "Cozier-Duberry",
@@ -1116,8 +1116,8 @@
   "name": "Azeez",
   "team": 5,
   "cost": 55,
-  "status": "i",
-  "news": "Hamstring injury - Expected back 8 Nov"
+  "status": "a",
+  "news": ""
  },
  "658": {
   "name": "Ibrahim",
@@ -1130,13 +1130,13 @@
   "name": "Martinez",
   "team": 6,
   "cost": 49,
-  "status": "d",
-  "news": "Head injury - 75% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "40": {
   "name": "Rogers",
   "team": 6,
-  "cost": 82,
+  "cost": 83,
   "status": "a",
   "news": ""
  },
@@ -1206,9 +1206,9 @@
  "148": {
   "name": "Hato",
   "team": 6,
-  "cost": 45,
+  "cost": 44,
   "status": "i",
-  "news": "Unspecified injury - Unknown return date"
+  "news": "Back injury - Unknown return date"
  },
  "149": {
   "name": "Colwill",
@@ -1228,8 +1228,8 @@
   "name": "Acheampong",
   "team": 6,
   "cost": 45,
-  "status": "d",
-  "news": "Unspecified injury - 75% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "152": {
   "name": "Palestra",
@@ -1270,8 +1270,8 @@
   "name": "Caicedo",
   "team": 6,
   "cost": 53,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Back injury - 75% chance of playing"
  },
  "161": {
   "name": "Lavia",
@@ -1389,8 +1389,8 @@
   "name": "Onyeka",
   "team": 7,
   "cost": 48,
-  "status": "d",
-  "news": "Groin injury - 50% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "110": {
   "name": "Rushworth",
@@ -1417,8 +1417,8 @@
   "name": "Thomas",
   "team": 7,
   "cost": 40,
-  "status": "d",
-  "news": "Calf injury - 50% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "174": {
   "name": "Kitching",
@@ -1486,7 +1486,7 @@
  "183": {
   "name": "Rudoni",
   "team": 7,
-  "cost": 49,
+  "cost": 50,
   "status": "a",
   "news": ""
  },
@@ -1508,8 +1508,8 @@
   "name": "Mason-Clark",
   "team": 7,
   "cost": 53,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Knee injury - 75% chance of playing"
  },
  "187": {
   "name": "Eccles",
@@ -1528,14 +1528,14 @@
  "189": {
   "name": "Shepherd",
   "team": 7,
-  "cost": 44,
+  "cost": 43,
   "status": "a",
   "news": ""
  },
  "190": {
   "name": "Tchaouna",
   "team": 7,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -1558,7 +1558,7 @@
   "team": 7,
   "cost": 53,
   "status": "i",
-  "news": "Thigh injury - Unknown return date"
+  "news": "Lack of match fitness - Unknown return date"
  },
  "194": {
   "name": "Thomas-Asante",
@@ -1570,7 +1570,7 @@
  "195": {
   "name": "Simms",
   "team": 7,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -1592,20 +1592,20 @@
   "name": "Awoniyi",
   "team": 7,
   "cost": 54,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Ankle injury - 75% chance of playing"
  },
  "575": {
   "name": "Yirenkyi",
   "team": 7,
   "cost": 48,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Unspecified injury - 75% chance of playing"
  },
  "584": {
   "name": "Hamer",
   "team": 7,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -1682,7 +1682,7 @@
  "204": {
   "name": "Mitchell",
   "team": 8,
-  "cost": 45,
+  "cost": 44,
   "status": "a",
   "news": ""
  },
@@ -1703,16 +1703,16 @@
  "207": {
   "name": "Mingueza",
   "team": 8,
-  "cost": 43,
-  "status": "a",
-  "news": ""
+  "cost": 42,
+  "status": "d",
+  "news": "Thigh injury - 75% chance of playing"
  },
  "208": {
   "name": "Sarr",
   "team": 8,
   "cost": 62,
   "status": "i",
-  "news": "Groin injury - Expected back 21 Nov"
+  "news": "Groin injury - Expected back 29 Nov"
  },
  "210": {
   "name": "Wharton",
@@ -1725,8 +1725,8 @@
   "name": "Yeremy",
   "team": 8,
   "cost": 55,
-  "status": "a",
-  "news": ""
+  "status": "s",
+  "news": "Suspended until 2 Dec"
  },
  "212": {
   "name": "Hughes",
@@ -1794,7 +1794,7 @@
  "221": {
   "name": "Drakes-Thomas",
   "team": 8,
-  "cost": 44,
+  "cost": 43,
   "status": "a",
   "news": ""
  },
@@ -1829,7 +1829,7 @@
  "241": {
   "name": "McNeil",
   "team": 8,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -1845,7 +1845,7 @@
   "team": 8,
   "cost": 43,
   "status": "i",
-  "news": "Calf injury - Expected back 21 Nov"
+  "news": "Calf injury - Expected back 29 Nov"
  },
  "588": {
   "name": "Khalaili",
@@ -1857,7 +1857,7 @@
  "595": {
   "name": "Gozo",
   "team": 8,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -1928,8 +1928,8 @@
   "name": "Tarkowski",
   "team": 9,
   "cost": 62,
-  "status": "a",
-  "news": ""
+  "status": "s",
+  "news": "Suspended until 13 Dec"
  },
  "230": {
   "name": "Branthwaite",
@@ -1976,7 +1976,7 @@
  "236": {
   "name": "Dewsbury-Hall",
   "team": 9,
-  "cost": 66,
+  "cost": 67,
   "status": "a",
   "news": ""
  },
@@ -2075,8 +2075,8 @@
   "name": "Lecomte",
   "team": 10,
   "cost": 40,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Achilles injury - Unknown return date"
  },
  "252": {
   "name": "McNally",
@@ -2138,8 +2138,8 @@
   "name": "Smith Rowe",
   "team": 10,
   "cost": 52,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Hip injury - Expected back 29 Nov"
  },
  "263": {
   "name": "Kevin",
@@ -2166,13 +2166,13 @@
   "name": "Cairney",
   "team": 10,
   "cost": 49,
-  "status": "i",
-  "news": "Knee injury - Expected back 21 Nov"
+  "status": "a",
+  "news": ""
  },
  "268": {
   "name": "King",
   "team": 10,
-  "cost": 55,
+  "cost": 54,
   "status": "a",
   "news": ""
  },
@@ -2207,14 +2207,14 @@
  "569": {
   "name": "Gonzalo",
   "team": 10,
-  "cost": 59,
+  "cost": 58,
   "status": "a",
   "news": ""
  },
  "570": {
   "name": "Palacios",
   "team": 10,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -2260,12 +2260,19 @@
   "status": "a",
   "news": ""
  },
+ "674": {
+  "name": "Kaiser",
+  "team": 10,
+  "cost": 40,
+  "status": "a",
+  "news": ""
+ },
  "240": {
   "name": "Iroegbunam",
   "team": 11,
   "cost": 50,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Hamstring injury - Unknown return date"
  },
  "273": {
   "name": "Phillips",
@@ -2298,7 +2305,7 @@
  "277": {
   "name": "Egan",
   "team": 11,
-  "cost": 41,
+  "cost": 40,
   "status": "a",
   "news": ""
  },
@@ -2361,7 +2368,7 @@
  "286": {
   "name": "Belloumi",
   "team": 11,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -2460,8 +2467,8 @@
   "name": "Gelhardt",
   "team": 11,
   "cost": 50,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Thigh injury - Unknown return date"
  },
  "556": {
   "name": "Targett",
@@ -2487,7 +2494,7 @@
  "574": {
   "name": "Hjertø-Dahl",
   "team": 11,
-  "cost": 48,
+  "cost": 47,
   "status": "a",
   "news": ""
  },
@@ -2585,7 +2592,7 @@
  "301": {
   "name": "Palmer",
   "team": 12,
-  "cost": 40,
+  "cost": 39,
   "status": "a",
   "news": ""
  },
@@ -2614,13 +2621,13 @@
   "name": "Davis",
   "team": 12,
   "cost": 40,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Calf injury - 75% chance of playing"
  },
  "306": {
   "name": "Greaves",
   "team": 12,
-  "cost": 39,
+  "cost": 38,
   "status": "a",
   "news": ""
  },
@@ -2641,7 +2648,7 @@
  "309": {
   "name": "Núñez",
   "team": 12,
-  "cost": 48,
+  "cost": 47,
   "status": "a",
   "news": ""
  },
@@ -2725,7 +2732,7 @@
  "321": {
   "name": "Walle Egeli",
   "team": 12,
-  "cost": 45,
+  "cost": 44,
   "status": "a",
   "news": ""
  },
@@ -2760,7 +2767,7 @@
  "562": {
   "name": "Maeda",
   "team": 12,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -2852,8 +2859,8 @@
   "name": "Gudmundsson",
   "team": 13,
   "cost": 45,
-  "status": "d",
-  "news": "Hamstring injury - 75% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "332": {
   "name": "Justin",
@@ -2880,8 +2887,8 @@
   "name": "Stach",
   "team": 13,
   "cost": 60,
-  "status": "d",
-  "news": "Foot injury - 50% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "336": {
   "name": "Okafor",
@@ -2956,7 +2963,7 @@
  "347": {
   "name": "Nmecha",
   "team": 13,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -2977,7 +2984,7 @@
  "385": {
   "name": "Trafford",
   "team": 13,
-  "cost": 50,
+  "cost": 51,
   "status": "a",
   "news": ""
  },
@@ -3047,7 +3054,7 @@
  "352": {
   "name": "Woodman",
   "team": 14,
-  "cost": 40,
+  "cost": 39,
   "status": "a",
   "news": ""
  },
@@ -3076,20 +3083,20 @@
   "name": "Virgil",
   "team": 14,
   "cost": 64,
-  "status": "d",
-  "news": "Unspecified injury - 75% chance of playing"
+  "status": "a",
+  "news": ""
  },
  "357": {
   "name": "Frimpong",
   "team": 14,
-  "cost": 52,
-  "status": "i",
-  "news": "Hamstring injury - Unknown return date"
+  "cost": 51,
+  "status": "a",
+  "news": ""
  },
  "358": {
   "name": "Kerkez",
   "team": 14,
-  "cost": 53,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -3131,7 +3138,7 @@
  "364": {
   "name": "Tsimikas",
   "team": 14,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -3145,7 +3152,7 @@
  "366": {
   "name": "Wirtz",
   "team": 14,
-  "cost": 72,
+  "cost": 74,
   "status": "a",
   "news": ""
  },
@@ -3153,8 +3160,8 @@
   "name": "Gakpo",
   "team": 14,
   "cost": 71,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Calf injury - 75% chance of playing"
  },
  "368": {
   "name": "Szoboszlai",
@@ -3229,7 +3236,7 @@
  "378": {
   "name": "McConnell",
   "team": 14,
-  "cost": 44,
+  "cost": 43,
   "status": "a",
   "news": ""
  },
@@ -3292,7 +3299,7 @@
  "237": {
   "name": "Ndiaye",
   "team": 15,
-  "cost": 58,
+  "cost": 57,
   "status": "a",
   "news": ""
  },
@@ -3320,9 +3327,9 @@
  "388": {
   "name": "Guéhi",
   "team": 15,
-  "cost": 60,
-  "status": "d",
-  "news": "Unspecified injury - 75% chance of playing"
+  "cost": 59,
+  "status": "a",
+  "news": ""
  },
  "389": {
   "name": "Matheus N.",
@@ -3341,9 +3348,9 @@
  "391": {
   "name": "Gvardiol",
   "team": 15,
-  "cost": 56,
-  "status": "d",
-  "news": "Unspecified injury - 75% chance of playing"
+  "cost": 55,
+  "status": "a",
+  "news": ""
  },
  "392": {
   "name": "Aït-Nouri",
@@ -3383,7 +3390,7 @@
  "397": {
   "name": "Semenyo",
   "team": 15,
-  "cost": 82,
+  "cost": 81,
   "status": "i",
   "news": "Knee injury - Unknown return date"
  },
@@ -3397,7 +3404,7 @@
  "399": {
   "name": "Cherki",
   "team": 15,
-  "cost": 79,
+  "cost": 78,
   "status": "a",
   "news": ""
  },
@@ -3538,8 +3545,8 @@
   "name": "Darlow",
   "team": 16,
   "cost": 45,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Unspecified injury - 75% chance of playing"
  },
  "412": {
   "name": "Lammens",
@@ -3586,7 +3593,7 @@
  "418": {
   "name": "Maguire",
   "team": 16,
-  "cost": 46,
+  "cost": 45,
   "status": "a",
   "news": ""
  },
@@ -3601,13 +3608,13 @@
   "name": "Yoro",
   "team": 16,
   "cost": 48,
-  "status": "a",
-  "news": ""
+  "status": "s",
+  "news": "Suspended until 2 Dec"
  },
  "421": {
   "name": "Heaven",
   "team": 16,
-  "cost": 43,
+  "cost": 42,
   "status": "a",
   "news": ""
  },
@@ -3628,7 +3635,7 @@
  "424": {
   "name": "Amass",
   "team": 16,
-  "cost": 40,
+  "cost": 39,
   "status": "a",
   "news": ""
  },
@@ -3649,7 +3656,7 @@
  "427": {
   "name": "Mbeumo",
   "team": 16,
-  "cost": 79,
+  "cost": 78,
   "status": "a",
   "news": ""
  },
@@ -3698,7 +3705,7 @@
  "434": {
   "name": "J.Fletcher",
   "team": 16,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -3726,7 +3733,7 @@
  "438": {
   "name": "Fletcher",
   "team": 16,
-  "cost": 44,
+  "cost": 43,
   "status": "a",
   "news": ""
  },
@@ -3811,8 +3818,8 @@
   "name": "Hall",
   "team": 17,
   "cost": 52,
-  "status": "a",
-  "news": ""
+  "status": "d",
+  "news": "Unspecified injury - 75% chance of playing"
  },
  "450": {
   "name": "Livramento",
@@ -3831,7 +3838,7 @@
  "453": {
   "name": "Barnes",
   "team": 17,
-  "cost": 61,
+  "cost": 60,
   "status": "a",
   "news": ""
  },
@@ -3887,7 +3894,7 @@
  "462": {
   "name": "Steur",
   "team": 17,
-  "cost": 48,
+  "cost": 47,
   "status": "a",
   "news": ""
  },
@@ -4020,7 +4027,7 @@
  "469": {
   "name": "N.Williams",
   "team": 18,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -4105,8 +4112,8 @@
   "name": "Hudson-Odoi",
   "team": 18,
   "cost": 57,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Unspecified injury - Unknown return date"
  },
  "483": {
   "name": "Ndoye",
@@ -4160,7 +4167,7 @@
  "490": {
   "name": "Wood",
   "team": 18,
-  "cost": 57,
+  "cost": 56,
   "status": "a",
   "news": ""
  },
@@ -4202,7 +4209,7 @@
  "112": {
   "name": "Van Hecke",
   "team": 19,
-  "cost": 51,
+  "cost": 52,
   "status": "a",
   "news": ""
  },
@@ -4210,8 +4217,8 @@
   "name": "Tosin",
   "team": 19,
   "cost": 43,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Calf injury - Expected back 29 Nov"
  },
  "401": {
   "name": "Marmoush",
@@ -4224,8 +4231,8 @@
   "name": "Sávio",
   "team": 19,
   "cost": 64,
-  "status": "i",
-  "news": "Muscular injury - Expected back 21 Nov"
+  "status": "d",
+  "news": "Hamstring injury - 75% chance of playing"
  },
  "455": {
   "name": "Tonali",
@@ -4258,7 +4265,7 @@
  "497": {
   "name": "Dubravka",
   "team": 19,
-  "cost": 40,
+  "cost": 39,
   "status": "a",
   "news": ""
  },
@@ -4364,8 +4371,8 @@
   "name": "Tel",
   "team": 19,
   "cost": 56,
-  "status": "d",
-  "news": "Ankle injury - 75% chance of playing"
+  "status": "i",
+  "news": "Ankle injury - Expected back 6 Dec"
  },
  "515": {
   "name": "Maddison",
@@ -4406,8 +4413,8 @@
   "name": "Bergvall",
   "team": 19,
   "cost": 53,
-  "status": "i",
-  "news": "Knee injury - Unknown return date"
+  "status": "a",
+  "news": ""
  },
  "521": {
   "name": "Kulusevski",
@@ -4490,13 +4497,13 @@
   "name": "Danso",
   "team": 20,
   "cost": 50,
-  "status": "a",
-  "news": ""
+  "status": "n",
+  "news": "Ineligible to face parent club - Expected back 2 Dec"
  },
  "529": {
   "name": "Roefs",
   "team": 20,
-  "cost": 49,
+  "cost": 48,
   "status": "a",
   "news": ""
  },
@@ -4602,8 +4609,8 @@
   "name": "Xhaka",
   "team": 20,
   "cost": 53,
-  "status": "d",
-  "news": "Calf injury - 75% chance of playing"
+  "status": "i",
+  "news": "Calf injury - Unknown return date"
  },
  "545": {
   "name": "Sadiki",
@@ -4658,8 +4665,8 @@
   "name": "Brobbey",
   "team": 20,
   "cost": 57,
-  "status": "a",
-  "news": ""
+  "status": "i",
+  "news": "Muscular injury - Unknown return date"
  },
  "553": {
   "name": "Isidor",
@@ -4700,6 +4707,13 @@
   "name": "Tutierov",
   "team": 20,
   "cost": 48,
+  "status": "a",
+  "news": ""
+ },
+ "673": {
+  "name": "Browne",
+  "team": 20,
+  "cost": 45,
   "status": "a",
   "news": ""
  }

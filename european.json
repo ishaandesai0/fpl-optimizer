@@ -7,19 +7,25 @@
     "each run. Rows WITHOUT that marker are yours and are never touched.",
     "",
     "The free football-data.org tier covers the Champions League only, so",
-    "Europa (BOU, SUN, CRY) and Conference (BHA) are hand-entered. Those are",
-    "Thursdays, normally the day after the Champions League round.",
+    "Europa (BOU, SUN, CRY) and Conference (BHA) are hand-entered. Both play",
+    "Thursdays. The full league-phase dates are now entered through January,",
+    "so no monthly edits are needed until the knockouts.",
     "",
     "Add Carabao Cup rounds too — cup rotation is heavier than European.",
     "",
-    "A stale entry is worse than a missing one because it reads as fact."
+    "A stale entry is worse than a missing one because it reads as fact.",
+    "A MISSING entry is worse still: congestion.py reported 24 days of rest",
+    "for four Brighton and Bournemouth players who had three."
   ],
   "midweek": [
     {"date": "2026-09-08", "comp": "CL",   "teams": ["AVL", "MCI"], "src": "auto"},
     {"date": "2026-09-09", "comp": "CL",   "teams": ["ARS", "LIV"], "src": "auto"},
     {"date": "2026-09-10", "comp": "CL",   "teams": ["MUN"], "src": "auto"},
+    {"date": "2026-09-16", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
     {"date": "2026-10-13", "comp": "CL",   "teams": ["ARS", "MUN"], "src": "auto"},
     {"date": "2026-10-14", "comp": "CL",   "teams": ["AVL", "LIV", "MCI"], "src": "auto"},
+    {"date": "2026-10-15", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
+    {"date": "2026-10-15", "comp": "UECL", "teams": ["BHA"]},
     {"date": "2026-10-20", "comp": "CL",   "teams": ["LIV", "MCI"], "src": "auto"},
     {"date": "2026-10-21", "comp": "CL",   "teams": ["ARS", "AVL", "MUN"], "src": "auto"},
     {"date": "2026-10-22", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
@@ -30,10 +36,17 @@
     {"date": "2026-11-05", "comp": "UECL", "teams": ["BHA"]},
     {"date": "2026-11-24", "comp": "CL",   "teams": ["ARS", "AVL", "MCI"], "src": "auto"},
     {"date": "2026-11-25", "comp": "CL",   "teams": ["LIV", "MUN"], "src": "auto"},
+    {"date": "2026-11-26", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
+    {"date": "2026-11-26", "comp": "UECL", "teams": ["BHA"]},
     {"date": "2026-12-08", "comp": "CL",   "teams": ["AVL", "MCI", "MUN"], "src": "auto"},
     {"date": "2026-12-09", "comp": "CL",   "teams": ["ARS", "LIV"], "src": "auto"},
+    {"date": "2026-12-10", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
+    {"date": "2026-12-10", "comp": "UECL", "teams": ["BHA"]},
+    {"date": "2026-12-17", "comp": "UECL", "teams": ["BHA"]},
     {"date": "2027-01-19", "comp": "CL",   "teams": ["AVL", "LIV"], "src": "auto"},
     {"date": "2027-01-20", "comp": "CL",   "teams": ["ARS", "MCI", "MUN"], "src": "auto"},
-    {"date": "2027-01-27", "comp": "CL",   "teams": ["ARS", "AVL", "LIV", "MCI", "MUN"], "src": "auto"}
+    {"date": "2027-01-21", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]},
+    {"date": "2027-01-27", "comp": "CL",   "teams": ["ARS", "AVL", "LIV", "MCI", "MUN"], "src": "auto"},
+    {"date": "2027-01-28", "comp": "UEL",  "teams": ["BOU", "SUN", "CRY"]}
   ]
 }
