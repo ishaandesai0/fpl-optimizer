@@ -146,7 +146,7 @@ November. Both are in git history if a source comes back.
 ## E. Tests
 
 ```powershell
-foreach ($t in "test_proj","test_minutes","test_priors","test_ratings","test_backtest","test_fpl","test_watch","test_draft","test_absences") { python "$t.py" > $null; if ($?) { "$t PASS" } else { "$t FAIL" } }
+foreach ($t in "test_proj","test_minutes","test_priors","test_ratings","test_backtest","test_fpl","test_watch","test_draft","test_absences","test_priorweight_unit") { python "$t.py" > $null; if ($?) { "$t PASS" } else { "$t FAIL" } }
 ```
 
 Model-question tests, to re-run as the sample grows:
@@ -155,6 +155,8 @@ Model-question tests, to re-run as the sample grows:
 python test_defcon.py --ratings ratings.json    # fixture effect on DefCon — POSITIVE, now in the model
 python test_form.py                             # form vs xP — form was WORSE
 python test_minutes_cal.py                      # p_start calibration — clean
+python test_priorweight.py --results-csv E0.csv --scope all     # prior fade rate — NO DIFFERENCE
+python test_priorweight.py --results-csv E0.csv --scope rates   # same, rates only — NO DIFFERENCE
 ```
 
 ```powershell
@@ -202,6 +204,11 @@ cannot be regenerated. `xp.csv`, `ratings.json`, `squad.json` and scratch
   and the `games_played` undercount were both found this way.
 - **If `diagnose.py` and `xp.csv` disagree for the same player and gameweek, it
   is a bug.** Three times so far, always a flag passed to one and not the other.
+- **Prior weight was tested on 14 Dec (GW5-15, 2,534 regular-starter
+  appearances).** Scaling every prior from 0.25x to 1.5x changed error by
+  under 0.5%, all within noise; for per-90 rates, lighter priors trended
+  slightly worse. Priors already fade with minutes. Don't retune by feel —
+  re-run the test late in the season if it's in doubt.
 - **A recommendation that survives many model revisions is not thereby
   confirmed** if none of those revisions touched the flawed component.
 - Players with no prior season run on a price guess — about half the pool.
