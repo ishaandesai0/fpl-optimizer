@@ -133,28 +133,27 @@ def main():
     # --- priors ------------------------------------------------------------
     last = P.last_season_rates(e["id"])
 
-    # Foreign priors only apply where FPL has nothing, same rule as
-    # projections.apply_foreign_priors. Without this the tool reports the
-    # price heuristic while xp.csv holds the translated season — a silent
-    # disagreement between a diagnostic and the model it explains.
-    if args.priors and last is None:
+    # Same rule as projections.apply_foreign_priors (both call foreign_wins).
+    # Without this the tool reports one prior while xp.csv holds another — a
+    # silent disagreement between a diagnostic and the model it explains.
+    if args.priors:
         raw = P.load_foreign_priors(args.priors)
         bound = P.resolve_overrides(boot["elements"], raw).get(e["id"])
-        if bound:
+        if bound and P.foreign_wins(last, bound):
             fr = P.foreign_to_rates(bound)
             if fr:
+                replaced = (f", replacing PL {last.get('_season')}"
+                            if last else "")
                 last = fr
                 print(f"\nFOREIGN PRIOR APPLIED: {bound.get('league','other')} "
                       f"x{fr['_mult']:.2f}, {bound.get('minutes')} min, "
-                      f"{bound.get('goals')}g {bound.get('assists')}a")
+                      f"{bound.get('goals')}g {bound.get('assists')}a{replaced}")
                 if bound.get("note"):
                     print(f"  note: {bound['note']}")
-    elif args.priors and last is not None:
-        raw = P.load_foreign_priors(args.priors)
-        if P.resolve_overrides(boot["elements"], raw).get(e["id"]):
-            print("\n  ! priors.json has an entry for this player, but he "
-                  "already has a\n    measured Premier League season — it is "
-                  "refused, as in projections.py.")
+        elif bound:
+            print(f"\n  ! priors.json has an entry for this player, but his "
+                  f"Premier League season\n    ({last.get('_season')}) is at "
+                  f"least as recent — it is refused, as in projections.py.")
     prices = sorted(x["now_cost"] / 10.0 for x in boot["elements"]
                     if x["element_type"] == pos)
     med = prices[len(prices) // 2]

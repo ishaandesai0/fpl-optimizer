@@ -8,16 +8,28 @@ starts in 7" — a rotation risk — when he is actually nailed. Doku was the ca
 that surfaced this; he will not be the only one.
 
 The signature is detectable without any injury feed: a run of consecutive
-gameweeks with zero minutes, followed by a return to playing. Nothing else
-produces that pattern. A player who is simply out of favour appears as
-scattered zeros and cameos, not a clean block.
+gameweeks with zero minutes, followed by a return to playing. A player who is
+simply out of favour usually shows scattered zeros and cameos instead — but a
+month on the bench can look the same, so every run is labelled with the
+market's evidence and still needs checking.
 
     python absences.py --min-price 5.0
-    python absences.py --xp xp.csv --top 20 --template
+    python absences.py --xp xp.csv --top 30 --write availability.new.json
 
-Emits availability.json scaffolding for the players worth correcting. It only
-proposes COMPLETED absences — a run of zeros at the end of the record means he
-is still unavailable, and the model is right to discount him.
+Each separate absence is judged on its own evidence. A player injured in
+GW2-6 and dropped in GW9-12 gets the first run and not the second.
+
+It also checks entries already in availability.json. An entry that misses a
+later absence is marked STALE and gets the new run when you --write.
+
+--write never touches availability.json itself. It writes a merged copy:
+every existing entry kept, stale ones extended, new players added. Compare
+the two, then rename. --skip leaves out new absences you could not verify;
+--drop removes an existing entry that turned out to be a benching. Both take
+ids or FPL web names, comma-separated.
+
+Only COMPLETED absences are proposed — a run of zeros at the end of the
+record means he is still unavailable, and the model is right to discount him.
 """
 
 from __future__ import annotations
@@ -26,62 +38,158 @@ import argparse
 import csv
 import json
 import os
-import sys
+import re
+from datetime import date
 
 import projections as P
 
+README = [
+    "Gameweeks a player was UNAVAILABLE for. The FPL API keeps no history of",
+    "this, so the minutes model divides starts by gameweeks PLAYED and reads",
+    "an injury absence as a manager's decision to leave someone out.",
+    "",
+    "Only shrinks the denominator — it cannot invent starts. One start in",
+    "three available games still reads as a rotation risk.",
+    "",
+    "projections.py refuses any gameweek the player actually featured in.",
+    "That catches mistakes; it cannot tell injury from being dropped.",
+    "Run `absences.py --write availability.new.json` to refresh.",
+    "",
+    "KEEP verified entries all season. The start rate is a season total, so",
+    "a correct absence never goes stale — deleting one puts the missed weeks",
+    "back in the denominator and understates him again. Delete an entry only",
+    "if it turns out he was dropped, not injured. Use ids; names are refused",
+    "when ambiguous.",
+]
 
-def absence_evidence(history, window):
-    """Is this gap injury-shaped or bench-shaped?
 
-    Nothing in the FPL data states a reason, so this is evidence rather than
-    proof. But the two cases do not look the same to the market: an injury is
-    announced, managers dump the player, and his price falls. A player quietly
-    left out drifts instead — ownership erodes slowly and the price holds.
-
-    Returns (transfers_out during the gap per gameweek, the same figure for
-    gameweeks he played, price change across the gap in GBPm).
-    """
-    by_round: dict = {}
+def by_round(history):
+    """Per-gameweek totals (double gameweeks summed)."""
+    out: dict = {}
     for h in history:
-        r = h["round"]
-        d = by_round.setdefault(r, {"mins": 0, "out": 0, "value": None})
+        d = out.setdefault(h["round"], {"mins": 0, "out": 0, "value": None})
         d["mins"] += h.get("minutes", 0)
         d["out"] += h.get("transfers_out", 0) or 0
         if d["value"] is None:
             d["value"] = h.get("value")
-
-    gap = [by_round[r] for r in window if r in by_round]
-    rest = [d for r, d in by_round.items() if r not in set(window)
-            and d["mins"] > 0]
-    if not gap:
-        return 0.0, 0.0, 0.0
-
-    out_gap = sum(d["out"] for d in gap) / len(gap)
-    out_rest = (sum(d["out"] for d in rest) / len(rest)) if rest else 0.0
-
-    vals = [d["value"] for d in gap if d["value"] is not None]
-    dv = (vals[-1] - vals[0]) / 10.0 if len(vals) > 1 else 0.0
-    return out_gap, out_rest, dv
+    return out
 
 
-def runs_of_zero(history):
-    """Maximal runs of consecutive zero-minute gameweeks, as (start, end)."""
-    rounds = sorted({h["round"] for h in history})
-    mins = {}
-    for h in history:
-        mins[h["round"]] = mins.get(h["round"], 0) + h.get("minutes", 0)
-    out, run = [], []
+def classify(ratio, dv):
+    """Injury-shaped or bench-shaped? Evidence, not proof.
+
+    An announced injury gets the player sold and his price falls. A player
+    quietly left out drifts: ownership erodes slowly and the price holds.
+    """
+    if ratio >= 1.8 or dv <= -0.2:
+        return "injury"
+    if ratio >= 1.2 or dv < 0:
+        return "unclear"
+    return "bench?"
+
+
+def detect_runs(history, min_run=3):
+    """Completed zero-minute runs, each with its own evidence.
+
+    Returns (runs, rounds, rounds_played) where each run is a dict with
+    start, end, gws, ratio, dv, shape. "Completed" means he has played since.
+    """
+    rnd = by_round(history)
+    rounds = sorted(rnd)
+    if not rounds:
+        return [], [], 0
+
+    raw, cur = [], []
     for r in rounds:
-        if mins.get(r, 0) == 0:
-            run.append(r)
+        if rnd[r]["mins"] == 0:
+            cur.append(r)
         else:
-            if run:
-                out.append((run[0], run[-1]))
-            run = []
-    if run:
-        out.append((run[0], run[-1]))
-    return out, rounds, mins
+            if cur:
+                raw.append(cur)
+            cur = []
+    # a trailing run (cur) is an ongoing absence: deliberately not proposed
+
+    played = [r for r in rounds if rnd[r]["mins"] > 0]
+    out_rest = (sum(rnd[r]["out"] for r in played) / len(played)) if played else 0.0
+
+    runs = []
+    for gws in raw:
+        if len(gws) < min_run:
+            continue
+        out_gap = sum(rnd[r]["out"] for r in gws) / len(gws)
+        vals = [rnd[r]["value"] for r in gws if rnd[r]["value"] is not None]
+        dv = (vals[-1] - vals[0]) / 10.0 if len(vals) > 1 else 0.0
+        ratio = out_gap / out_rest if out_rest > 0 else 0.0
+        runs.append({"start": gws[0], "end": gws[-1], "gws": list(gws),
+                     "ratio": ratio, "dv": dv, "shape": classify(ratio, dv)})
+    return runs, rounds, len(played)
+
+
+def span(run):
+    a, b = run["start"], run["end"]
+    return f"{a}-{b}" if b > a else str(a)
+
+
+def assess(runs, existing_missed):
+    """Split runs into covered / new-and-addable / new-but-bench-shaped.
+
+    A run counts as covered if every gameweek in it is already listed.
+    """
+    have = set(existing_missed or [])
+    covered = [r for r in runs if set(r["gws"]) <= have]
+    new = [r for r in runs if not set(r["gws"]) <= have]
+    add = [r for r in new if r["shape"] != "bench?"]
+    bench = [r for r in new if r["shape"] == "bench?"]
+    return covered, add, bench
+
+
+def run_note(r):
+    return (f"GW{span(r)} sold {r['ratio']:.1f}x usual, price {r['dv']:+.1f} "
+            f"({r['shape']})")
+
+
+def matches(f, keys: set) -> bool:
+    return str(f["id"]) in keys or f["name"].lower() in keys
+
+
+def parse_keys(text: str) -> set:
+    return {k.strip().lower() for k in text.split(",") if k.strip()}
+
+
+def merge(existing: dict, findings: list, skip: set, today: str,
+          drop: set = frozenset()) -> tuple[dict, list]:
+    """Merged players dict plus a change log.
+
+    Removes an entry only when asked to with `drop`.
+    """
+    players = {k: dict(v) for k, v in existing.items()}
+    log = []
+    for f in findings:
+        pid = str(f["id"])
+        if matches(f, drop) and pid in players:
+            del players[pid]
+            log.append(f"  drop   {f['name']}")
+            continue
+        if matches(f, skip) or not f["add"]:
+            continue
+        gws = sorted({g for r in f["add"] for g in r["gws"]})
+        evidence = "; ".join(run_note(r) for r in f["add"])
+        if pid in players:
+            old = [int(g) for g in players[pid].get("missed", [])]
+            players[pid]["missed"] = sorted(set(old) | set(gws))
+            note = players[pid].get("note", "")
+            players[pid]["note"] = (note + f" | +{today}: {evidence}. VERIFY."
+                                    ).strip(" |")
+            log.append(f"  extend {f['name']:<16} {sorted(old)} -> "
+                       f"{players[pid]['missed']}")
+        else:
+            players[pid] = {
+                "missed": gws,
+                "note": f"{f['name']} ({f['team']}) — {evidence}. "
+                        f"Added {today}. VERIFY."
+            }
+            log.append(f"  add    {f['name']:<16} {gws}")
+    return players, log
 
 
 def main():
@@ -91,132 +199,143 @@ def main():
     ap.add_argument("--min-run", type=int, default=3,
                     help="consecutive blank gameweeks that count as an absence")
     ap.add_argument("--xp", default="xp.csv")
-    ap.add_argument("--top", type=int, default=25)
+    ap.add_argument("--top", type=int, default=25,
+                    help="new players to show/add (existing entries always checked)")
     ap.add_argument("--availability", default="availability.json")
+    ap.add_argument("--write", metavar="OUT",
+                    help="write a merged availability file here (never in place)")
+    ap.add_argument("--skip", default="",
+                    help="ids or web names whose NEW absences to leave out")
+    ap.add_argument("--drop", default="",
+                    help="ids or web names of EXISTING entries to remove")
     ap.add_argument("--template", action="store_true",
-                    help="emit availability.json scaffolding")
+                    help="(old flag) print new entries as JSON instead of writing")
     args = ap.parse_args()
 
+    if args.write and os.path.abspath(args.write) == os.path.abspath(args.availability):
+        ap.error("--write must be a new file; compare it, then rename it yourself")
+    skip, drop = parse_keys(args.skip), parse_keys(args.drop)
+
     boot = P._get("bootstrap-static/", "bootstrap.json")
-    fixtures = P._get("fixtures/", "fixtures.json")
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
-    gw_now = P.next_gameweek(boot, fixtures)
 
     xp: dict = {}
     if os.path.exists(args.xp):
         for r in csv.DictReader(open(args.xp, encoding="utf-8")):
             xp[int(r["id"])] = xp.get(int(r["id"]), 0.0) + float(r["ep"])
 
-    have = set()
+    existing: dict = {}
     if os.path.exists(args.availability):
-        raw = P.load_availability(args.availability)
-        have = {int(k) for k in raw if str(k).isdigit()}
+        existing = {str(k): v for k, v in
+                    P.load_availability(args.availability).items()}
+    named = [k for k in existing if not k.isdigit()]
+    if named:
+        print(f"Note: entries keyed by name are not checked here: {', '.join(named)}")
 
     pool = [e for e in boot["elements"]
-            if e["now_cost"] / 10.0 >= args.min_price
+            if (e["now_cost"] / 10.0 >= args.min_price or str(e["id"]) in existing)
             and P.fnum(e, "minutes") > 0]
-    print(f"Checking {len(pool)} players at £{args.min_price}m+ with minutes "
-          f"(cached; first run is slow)...")
+    print(f"Checking {len(pool)} players (£{args.min_price}m+ plus existing "
+          f"entries) — cached; first run is slow...")
 
-    found = []
+    findings = []
     for e in pool:
         try:
             hist = P._get(f"element-summary/{e['id']}/",
                           f"element-{e['id']}.json").get("history", [])
         except Exception:
             continue
-        if not hist:
+        runs, rounds, played = detect_runs(hist, args.min_run)
+        pid = str(e["id"])
+        in_file = pid in existing
+        if not runs and not in_file:
             continue
-        zeros, rounds, mins = runs_of_zero(hist)
-        if not rounds:
-            continue
-        last_round = max(rounds)
+        old = [int(g) for g in existing.get(pid, {}).get("missed", [])]
+        covered, add, bench = assess(runs, old)
 
-        # only completed absences: a run that ends before the latest gameweek
-        completed = [(a, b) for a, b in zeros
-                     if b - a + 1 >= args.min_run and b < last_round]
-        if not completed:
-            continue
-
-        missed = []
-        for a, b in completed:
-            missed += list(range(a, b + 1))
-
-        played = len(rounds)
+        # start rate as the model will see it after the change
         starts = P.fnum(e, "starts")
-        avail = max(1, played - len(missed))
-        naive = starts / max(played, 1)
-        corrected = starts / avail
-
-        out_gap, out_rest, dv = absence_evidence(hist, missed)
-        # a transfer-out rate well above his baseline, or a price fall during
-        # the gap, is what an announced injury looks like
-        ratio = out_gap / out_rest if out_rest > 0 else 0.0
-        shape = ("injury" if (ratio >= 1.8 or dv <= -0.2) else
-                 "unclear" if ratio >= 1.2 or dv < 0 else
-                 "bench?")
-
-        found.append({
-            "e": e, "missed": missed, "played": played,
-            "ratio": ratio, "dv": dv, "shape": shape,
-            "starts": starts, "naive": naive, "corrected": corrected,
-            "lift": corrected - naive,
-            "xp": xp.get(e["id"], 0.0),
-            "since": sum(1 for r in rounds if r > max(m for m in missed)
-                         and mins.get(r, 0) > 0),
-            "have": e["id"] in have,
+        listed = len(set(old) | {g for r in add for g in r["gws"]})
+        naive = starts / max(len(rounds), 1)
+        fixed = starts / max(len(rounds) - listed, starts, 1)   # as minutes_model does
+        status = ("new" if not in_file else
+                  "STALE" if add else "ok")
+        findings.append({
+            "id": e["id"], "name": e["web_name"], "team": teams[e["team"]],
+            "runs": runs, "add": add, "bench": bench, "status": status,
+            "naive": naive, "fixed": fixed, "lift": fixed - naive,
+            "xp": xp.get(e["id"], 0.0), "old": old,
         })
 
-    if not found:
-        print("\nNo completed absences of "
-              f"{args.min_run}+ consecutive gameweeks found.")
-        return
+    existing_f = [f for f in findings if f["status"] != "new"]
+    new_f = sorted([f for f in findings if f["status"] == "new" and f["add"]],
+                   key=lambda f: -f["lift"])[:args.top]
+    bench_only = [f for f in findings if f["status"] == "new" and not f["add"]]
 
-    found.sort(key=lambda f: -f["lift"])
-    shown = found[:args.top]
+    def tag(f, r):
+        if r in f["add"]:
+            return r["shape"]
+        if r in f["bench"]:
+            return "bench? (not added)"
+        return "in file"
 
-    print(f"\n{len(found)} players have a completed absence. "
-          f"Showing the {len(shown)} most distorted.\n")
-    print(f"{'':3}{'PLAYER':<17}{'TEAM':>4}{'MISSED':>8}{'NAIVE':>7}"
-          f"{'FIXED':>7}{'TRF-OUT':>9}{'Δ£':>7}{'LOOKS':>9}{'HZN':>7}")
-    print("-" * 80)
-    for f in shown:
-        e = f["e"]
-        mark = " ok" if f["have"] else "  •"
-        rng = (f"{f['missed'][0]}-{f['missed'][-1]}"
-               if len(f["missed"]) > 1 else str(f["missed"][0]))
-        print(f"{mark}{e['web_name']:<17}{teams[e['team']]:>4}{rng:>8}"
-              f"{f['naive']:>7.2f}{f['corrected']:>7.2f}"
-              f"{f['ratio']:>8.1f}x{f['dv']:>7.1f}{f['shape']:>9}"
-              f"{f['xp']:>7.1f}")
+    def line(f):
+        runs = "  ".join(f"{span(r)} {r['ratio']:.1f}x {r['dv']:+.1f} {tag(f, r)}"
+                         for r in f["runs"]) or "—"
+        return (f"  {f['status']:<6}{f['name']:<16}{f['team']:>4}"
+                f"{f['naive']:>6.2f}{f['fixed']:>6.2f}{f['xp']:>6.1f}   {runs}")
 
-    print("\n  ok = in availability.json   • = uncorrected")
-    print("TRF-OUT: how much faster he was sold during the gap. Evidence, not proof —")
-    print("'bench?' rows are probably a fit player left out. Do not correct those.")
+    hdr = (f"  {'':<6}{'PLAYER':<16}{'TEAM':>4}{'NAIVE':>6}{'FIXED':>6}"
+           f"{'HZN':>6}   ABSENCES (gws, sold-rate, price change, verdict)")
+    print(f"\nEXISTING ENTRIES ({len(existing_f)})")
+    print(hdr); print("-" * 92)
+    for f in sorted(existing_f, key=lambda f: (f["status"] != "STALE", f["name"])):
+        print(line(f))
+    missing = [k for k in existing if k.isdigit()
+               and int(k) not in {f["id"] for f in findings}]
+    if missing:
+        print(f"  (not checked — no minutes or not found: ids {', '.join(missing)})")
 
+    print(f"\nNEW CANDIDATES ({len(new_f)} shown, by start-rate lift)")
+    print(hdr); print("-" * 92)
+    for f in new_f:
+        print(line(f))
+    if bench_only:
+        print(f"\nBench-shaped only, not proposed: "
+              f"{', '.join(f['name'] for f in bench_only[:15])}"
+              f"{' …' if len(bench_only) > 15 else ''}")
 
-    if args.template:
-        todo = [f for f in shown if not f["have"] and f["shape"] != "bench?"]
-        if not todo:
-            print("\nNothing to scaffold — every uncorrected row looks like a "
-                  "benching\nrather than an absence.")
-            return
-        scaffold = {
-            str(f["e"]["id"]): {
-                "missed": f["missed"],
-                "note": (f"{f['e']['web_name']} ({teams[f['e']['team']]}) — "
-                         f"blank in GW{f['missed'][0]}-{f['missed'][-1]}, "
-                         f"{f['since']} appearance(s) since. Sold "
-                         f"{f['ratio']:.1f}x faster than usual during the gap, "
-                         f"price {f['dv']:+.1f} — looks like {f['shape']}. "
-                         f"VERIFY before keeping.")
-            } for f in todo
-        }
-        print("\n" + "=" * 62)
-        print("SCAFFOLD — paste into availability.json under \"players\"")
-        print("=" * 62)
-        print(json.dumps(scaffold, indent=2, ensure_ascii=False))
-        print("\nVERIFY each one — a run of zeros can also be a month on the bench.")
+    print("\nSTALE = in the file but missing a later absence.  FIXED = start rate "
+          "after the change.")
+    print("Each absence judged on its own: sold Nx faster than his usual, price "
+          "change across the gap.")
+    print("'unclear' runs with a sold-rate under ~1.5x are weak evidence — "
+          "check before keeping.")
+
+    today = date.today().isoformat()
+    todo = existing_f + new_f
+    if args.write:
+        players, log = merge(existing, todo, skip, today, drop)
+        out = {"_readme": README, "players": players}
+        text = json.dumps(out, indent=2, ensure_ascii=False)
+        # keep gameweek lists on one line, as hand-written files have them
+        text = re.sub(r"\[([\d,\s]*)\]",
+                      lambda m: "[" + re.sub(r"\s+", " ", m.group(1)).strip() + "]",
+                      text)
+        with open(args.write, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        print(f"\nWrote {args.write}: {len(existing)} -> {len(players)} entries"
+              + (f", skipped {', '.join(sorted(skip))}" if skip else ""))
+        known = {str(f["id"]) for f in todo} | {f["name"].lower() for f in todo}
+        unknown = sorted((skip | drop) - known)
+        if unknown:
+            print(f"  ! not matched, check spelling: {', '.join(unknown)}")
+        print("\n".join(log) or "  (no changes)")
+        print(f"\nCompare, then: Move-Item -Force {args.write} {args.availability}")
+    elif args.template:
+        players, log = merge({}, [f for f in todo if f["status"] == "new"], skip, today)
+        print("\n" + json.dumps(players, indent=2, ensure_ascii=False))
+        print("\nStale existing entries are not in this output — use --write.")
 
 
 if __name__ == "__main__":

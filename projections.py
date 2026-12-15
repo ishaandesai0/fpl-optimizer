@@ -523,8 +523,28 @@ def foreign_to_rates(entry: dict) -> dict | None:
     return {k: v for k, v in out.items() if v or k.startswith("_")}
 
 
+def _season_key(s) -> str:
+    """'2025-26' and '2025/26' compare the same."""
+    return str(s or "").strip().replace("-", "/")
+
+
+def foreign_wins(last: dict | None, entry: dict) -> bool:
+    """Does a foreign season replace what FPL has on this player?
+
+    Yes when FPL has no usable PL season. Also yes when the foreign season is
+    MORE RECENT than his last PL one: a player relegated in 2021 who has spent
+    four years in the Championship should be judged on last season, not on a
+    Premier League campaign from five years ago. A PL season of the same age
+    or newer always wins, and an entry without a season never overrides.
+    """
+    if last is None:
+        return True
+    mine, theirs = _season_key(last.get("_season")), _season_key(entry.get("season"))
+    return bool(mine and theirs and theirs > mine)
+
+
 def apply_foreign_priors(elements, raw, last_rates) -> list[str]:
-    """Bind foreign priors, REFUSING any player who already has PL data."""
+    """Bind foreign priors. A measured PL season wins unless it is older."""
     if not raw:
         return []
     resolved = resolve_overrides(elements, raw)
@@ -534,17 +554,21 @@ def apply_foreign_priors(elements, raw, last_rates) -> list[str]:
         e = by_id.get(pid)
         if not e:
             continue
-        if pid in last_rates:
-            notes.append(f"  ! {e['web_name']}: REFUSED — already has a "
-                         f"measured Premier League season. Foreign priors are "
-                         f"only for players the model has nothing on.")
+        old = last_rates.get(pid)
+        if not foreign_wins(old, entry):
+            notes.append(f"  ! {e['web_name']}: REFUSED — has a Premier League "
+                         f"season ({old.get('_season') or 'undated'}) at least "
+                         f"as recent as this entry "
+                         f"({entry.get('season') or 'no season given'}).")
             continue
         rates = foreign_to_rates(entry)
         if not rates:
             notes.append(f"  ! {e['web_name']}: skipped — under 450 minutes")
             continue
         last_rates[pid] = rates
-        notes.append(f"  {e['web_name']}: {entry.get('league','other')} "
+        notes.append(f"  {e['web_name']}: "
+                     + (f"replaces PL {old.get('_season')}, " if old else "")
+                     + f"{entry.get('league','other')} "
                      f"x{rates['_mult']:.2f} -> {rates['xg']:.2f} xG/90, "
                      f"{rates['xa']:.2f} xA/90"
                      + (f" — {entry['note']}" if entry.get("note") else ""))
@@ -606,6 +630,7 @@ def last_season_rates(element_id: int) -> dict | None:
         saves=per90("saves"),
     )
     out["_minutes"] = mins
+    out["_season"] = p.get("season_name", "")
     starts = fnum(p, "starts")
     out["_starts"] = starts if starts > 0 else mins / 85.0
     dc = fnum(p, "defensive_contribution")
@@ -616,7 +641,8 @@ def last_season_rates(element_id: int) -> dict | None:
         out["xg"] = per90("goals_scored")
     if out["xa"] == 0 and fnum(p, "assists") > 0:
         out["xa"] = per90("assists")
-    return {k: v for k, v in out.items() if v > 0 or k.startswith("_")}
+    # internal fields first: "_season" is a string and must not be compared
+    return {k: v for k, v in out.items() if k.startswith("_") or v > 0}
 
 
 # ---------------------------------------------------------------------------

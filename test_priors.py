@@ -52,3 +52,22 @@ r4 = P.player_rates(haaland, 5.5,
 assert r4["xg"] < r2["xg"], "a 600-minute season must count for less"
 print(f"  thin season (600 min): xG90 {r4['xg']:.3f} vs full {r2['xg']:.3f}")
 print("\npassed")
+
+
+# last_season_rates against a fake API response: it must keep the season label
+# (a string) alongside the numeric rates without tripping over it.
+_real_get = P._get
+P._get = lambda path, fname, **kw: {"history_past": [
+    {"season_name": "2020/21", "minutes": 900, "starts": 10},
+    {"season_name": "2025/26", "minutes": 1800, "starts": 20,
+     "expected_goals": 4.0, "expected_assists": 2.0, "bps": 300,
+     "yellow_cards": 0, "saves": 0, "defensive_contribution": 0}]}
+try:
+    r = P.last_season_rates(999)
+finally:
+    P._get = _real_get
+assert r["_season"] == "2025/26", r
+assert abs(r["xg"] - 0.2) < 1e-9 and "yellow" not in r, r
+assert P.foreign_wins(r, {"season": "2025/26"}) is False
+print("last_season_rates: season label kept, zero rates dropped")
+

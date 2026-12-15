@@ -21,12 +21,14 @@
     "  defcon90  OPTIONAL, only if you have a real figure. DefCon isn't",
     "            published outside the PL, so leave it out and the positional",
     "            prior applies.",
+    "  season    REQUIRED to replace an old PL season: an entry replaces his",
+    "            last PL season only if this season is more recent. Write",
+    "            it as 2025/26.",
     "  note      free text, echoed when applied",
     "",
     "A foreign season is capped at 75% confidence however many minutes it",
     "covers — different league, different tactics, different opposition.",
     "",
-    "DELETE an entry once the player has a real Premier League season behind",
     "him. At that point the code refuses it anyway, but a stale file is still",
     "noise. Prefer player ids; ambiguous names are refused.",
     "",
@@ -50,6 +52,48 @@
       "goals": 5,
       "assists": 4,
       "note": "Malick Fofana (SUN MID, id 646 — NOT Wesley Fofana id 145 at Chelsea). Sunderland GBP30m from Lyon. Chiefly left winger. 2025/26 cut short by ankle surgery (754 min), so 2024/25 is the fuller reference season."
+    },
+    "166": {
+      "league": "bundesliga",
+      "season": "2025/26",
+      "minutes": 1003,
+      "goals": 8,
+      "assists": 1,
+      "note": "N.Jackson (AVL FWD). 2025/26 on loan at Bayern: 23 Bundesliga apps, 1003 min, 8g 1a (footballtransfers.com). Starts not given; defaults to minutes/85. His FPL 2025/26 row is 0 min (on loan), so this replaces the price guess."
+    },
+    "183": {
+      "league": "championship",
+      "season": "2025/26",
+      "minutes": 2109,
+      "starts": 24,
+      "goals": 7,
+      "assists": 7,
+      "note": "Rudoni (COV MID). 2025/26 Championship title season: 30 apps, 24 starts, 2109 min, 7g 7a (footystats.org; soccerway agrees 30 apps 7g, shows 6a)."
+    },
+    "53": {
+      "league": "bundesliga",
+      "season": "2025/26",
+      "minutes": 2095,
+      "goals": 5,
+      "assists": 4,
+      "note": "Manzambi (AVL MID). 2025/26 at Freiburg: 27 Bundesliga apps, 2095 min, 5g 4a (footballtransfers.com, retrieved after season end). Starts not given."
+    },
+    "591": {
+      "league": "ligue1",
+      "season": "2025/26",
+      "minutes": 1322,
+      "starts": 16,
+      "goals": 1,
+      "assists": 2,
+      "note": "Enciso (IPS MID). 2025/26 Ligue 1 at Strasbourg: 18 apps, 16 starts, 1322 min, 1g 2a (footystats.org). Page undated — may be a partial-season snapshot; the thin minutes already lower its weight."
+    },
+    "286": {
+      "league": "championship",
+      "season": "2025/26",
+      "minutes": 1124,
+      "goals": 3,
+      "assists": 4,
+      "note": "Belloumi (HUL MID). 2025/26 Championship at Hull: 25 apps, 1124 min, 3g 4a (footballtransfers.com). Starts unconfirmed; defaults to minutes/85."
     }
   }
 }

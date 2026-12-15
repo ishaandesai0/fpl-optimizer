@@ -8,14 +8,15 @@ one-week squad rather than the one that reverts.
 """
 import projections as P, json, sys
 
-# GW11 squad — what reverts after the GW12 Free Hit
+# Current squad. GW13: Doku -> Wirtz, Joao Pedro -> Evanilson.
+# GW14: Bentley -> Verbruggen.
 NAMES = [
-    "Raya", "Bentley",                                    # GKP
+    "Raya", "Verbruggen",                                 # GKP
     "Van Hecke", "Silva", "De Cuyper", "Calafiori", "Muharemović",   # DEF
-    "Tavernier", "Rogers", "Groß", "Doku", "Belloumi",    # MID
-    "Haaland", "N.Jackson", "João Pedro",                 # FWD
+    "Tavernier", "Rogers", "Groß", "Wirtz", "Belloumi",   # MID
+    "Haaland", "N.Jackson", "Evanilson",                  # FWD
 ]
-BANK = 1.1
+BANK = 0.9
 
 # ids for names that are ambiguous in the API
 FORCE = {"Silva": 566}

@@ -1,26 +1,22 @@
 {
   "_readme": [
-    "Gameweeks a player was UNAVAILABLE for — injured, suspended, or not yet",
-    "signed. The FPL API records none of this historically, so the minutes",
-    "model divides starts by league gameweeks played and reads an injury",
-    "absence as a manager's decision to leave someone out.",
+    "Gameweeks a player was UNAVAILABLE for. The FPL API keeps no history of",
+    "this, so the minutes model divides starts by gameweeks PLAYED and reads",
+    "an injury absence as a manager's decision to leave someone out.",
     "",
-    "This is data entry, not judgement: an absence is checkable against any",
-    "injury record. projections.py REFUSES an entry for a gameweek in which",
-    "the player actually logged minutes, so it cannot be used to inflate",
-    "someone who was simply benched.",
+    "Only shrinks the denominator — it cannot invent starts. One start in",
+    "three available games still reads as a rotation risk.",
     "",
-    "It only ever shrinks the denominator — it cannot invent starts. A player",
-    "with one start in three available games still reads as a rotation risk,",
-    "just not as badly as one start in seven.",
+    "projections.py refuses any gameweek the player actually featured in.",
+    "That catches mistakes; it cannot tell injury from being dropped.",
+    "Run `absences.py --write availability.new.json` to refresh.",
     "",
-    "DELETE an entry once the absence is far enough back that it no longer",
-    "distorts the rate — roughly once he has as many available gameweeks as",
-    "he missed. A stale entry quietly flatters him forever.",
-    "",
-    "Prefer player ids; ambiguous names are refused."
+    "KEEP verified entries all season. The start rate is a season total, so",
+    "a correct absence never goes stale — deleting one puts the missed weeks",
+    "back in the denominator and understates him again. Delete an entry only",
+    "if it turns out he was dropped, not injured. Use ids; names are refused",
+    "when ambiguous."
   ],
-
   "players": {
     "431": {
       "missed": [1, 2, 3, 4, 5],
@@ -43,16 +39,12 @@
       "note": "Hinshelwood (BHA) — blank in GW2-6, 1 appearance(s) since. Sold 24.1x faster than usual during the gap, price -0.1 — looks like injury. VERIFY before keeping."
     },
     "223": {
-      "missed": [2, 3, 4, 5, 6],
-      "note": "Mateta (CRY) — blank in GW2-6, 1 appearance(s) since. Sold 29.4x faster than usual during the gap, price -0.2 — looks like injury. VERIFY before keeping."
+      "missed": [2, 3, 4, 5, 6, 10, 11, 12],
+      "note": "Mateta (CRY) — blank in GW2-6, 1 appearance(s) since. Sold 29.4x faster than usual during the gap, price -0.2 — looks like injury. VERIFY before keeping. | +2026-12-14: GW10-12 sold 1.9x usual, price +0.0 (injury). VERIFY."
     },
     "458": {
-      "missed": [1, 2, 3, 4, 5],
-      "note": "Joelinton (NEW) — blank in GW1-5, 2 appearance(s) since. Sold 4.6x faster than usual during the gap, price -0.1 — looks like injury. VERIFY before keeping."
-    },
-    "53": {
-      "missed": [1, 2, 3],
-      "note": "Manzambi (AVL) — blank in GW1-3, 4 appearance(s) since. Sold 0.8x faster than usual during the gap, price -0.1 — looks like unclear. VERIFY before keeping."
+      "missed": [1, 2, 3, 4, 5, 10, 11, 12, 13],
+      "note": "Joelinton (NEW) — blank in GW1-5, 2 appearance(s) since. Sold 4.6x faster than usual during the gap, price -0.1 — looks like injury. VERIFY before keeping. | +2026-12-14: GW10-13 sold 2.7x usual, price +0.0 (injury). VERIFY."
     },
     "393": {
       "missed": [4, 5, 6],
@@ -83,8 +75,8 @@
       "note": "Philogene (IPS) — blank in GW1-3, 3 appearance(s) since. Sold 3.6x faster than usual during the gap, price -0.1 — looks like injury. VERIFY before keeping."
     },
     "20": {
-      "missed": [1, 2, 3, 4],
-      "note": "Dowman (ARS) — blank in GW1-4, 1 appearance(s) since. Sold 1.3x faster than usual during the gap, price -0.2 — looks like injury. VERIFY before keeping."
+      "missed": [1, 2, 3, 4, 9, 10, 11],
+      "note": "Dowman (ARS) — blank in GW1-4, 1 appearance(s) since. Sold 1.3x faster than usual during the gap, price -0.2 — looks like injury. VERIFY before keeping. | +2026-12-14: GW9-11 sold 1.5x usual, price -0.1 (unclear). VERIFY."
     },
     "618": {
       "missed": [2, 3, 4, 5, 6],
@@ -97,6 +89,94 @@
     "400": {
       "missed": [1, 2, 3, 4],
       "note": "Doku (MCI) — injured GW1-4. Started GW7-9 (76, 90, 90 min)."
+    },
+    "6": {
+      "missed": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "note": "Saliba (ARS) — GW1-12 sold 0.5x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "429": {
+      "missed": [7, 8, 9, 10, 11, 12, 13, 14],
+      "note": "Rashford (MUN) — GW7-14 sold 0.4x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "69": {
+      "missed": [6, 7, 8, 9, 10],
+      "note": "Scott (BOU) — GW6-10 sold 4.6x usual, price -0.2 (injury). Added 2026-12-14. VERIFY."
+    },
+    "397": {
+      "missed": [8, 9, 10, 11, 12],
+      "note": "Semenyo (MCI) — GW8-12 sold 1.4x usual, price -0.2 (injury). Added 2026-12-14. VERIFY."
+    },
+    "549": {
+      "missed": [2, 3, 4, 5, 6, 7],
+      "note": "Talbi (SUN) — GW2-7 sold 7.8x usual, price -0.2 (injury). Added 2026-12-14. VERIFY."
+    },
+    "106": {
+      "missed": [11, 12, 13],
+      "note": "Thiago (BRE) — GW11-13 sold 1.0x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "229": {
+      "missed": [12, 13, 14],
+      "note": "Tarkowski (EVE) — GW12-14 sold 4.1x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "367": {
+      "missed": [11, 12, 13, 14],
+      "note": "Gakpo (LIV) — GW11-14 sold 0.8x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "471": {
+      "missed": [4, 5, 6, 7],
+      "note": "Milenković (NFO) — GW4-7 sold 4.2x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "552": {
+      "missed": [11, 12, 13, 14],
+      "note": "Brobbey (SUN) — GW11-14 sold 0.4x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "454": {
+      "missed": [4, 5, 6, 7],
+      "note": "Elanga (NEW) — GW4-7 sold 16.6x usual, price -0.2 (injury). Added 2026-12-14. VERIFY."
+    },
+    "642": {
+      "missed": [8, 9, 10],
+      "note": "Thomas (HUL) — GW8-10 sold 2.0x usual, price +0.0 (injury). Added 2026-12-14. VERIFY."
+    },
+    "557": {
+      "missed": [6, 7, 8],
+      "note": "Tzolis (ARS) — GW6-8 sold 2.3x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "514": {
+      "missed": [11, 12, 13, 14],
+      "note": "Tel (TOT) — GW11-14 sold 1.8x usual, price +0.0 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "84": {
+      "missed": [4, 5, 6, 7, 8, 9],
+      "note": "Collins (BRE) — GW4-9 sold 3.0x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "415": {
+      "missed": [6, 7, 8, 9],
+      "note": "Dorgu (MUN) — GW6-9 sold 0.7x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "491": {
+      "missed": [6, 7, 8, 9],
+      "note": "Igor Jesus (NFO) — GW6-9 sold 1.8x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "245": {
+      "missed": [1, 2, 3, 4],
+      "note": "Dibling (EVE) — GW1-4 sold 3.2x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "403": {
+      "missed": [7, 8, 9, 10],
+      "note": "Sávio (TOT) — GW7-10 sold 1.3x usual, price -0.1 (unclear). Added 2026-12-14. VERIFY."
+    },
+    "42": {
+      "missed": [3, 4, 5, 6, 7, 8, 9, 10],
+      "note": "Guessand (CRY) — GW3-10 sold 2.4x usual, price -0.2 (injury). Added 2026-12-14. VERIFY."
+    },
+    "430": {
+      "missed": [1, 2, 3, 4],
+      "note": "Mount (MUN) — GW1-4 sold 2.1x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
+    },
+    "647": {
+      "missed": [4, 5, 6, 7],
+      "note": "Osorio (CRY) — GW4-7 sold 2.9x usual, price -0.1 (injury). Added 2026-12-14. VERIFY."
     }
   }
 }
