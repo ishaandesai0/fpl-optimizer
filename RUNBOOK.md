@@ -45,7 +45,6 @@ python projections.py --horizon 5 --deep --ratings ratings.json --priors priors.
 python backtest.py    snapshot --gw <GW> --xp xp.csv
 python congestion.py  --entry 8447496
 python fpl_opt.py     --entry 8447496 --projections xp.csv --horizon 5 --free-transfers <N>
-python report.py      --entry 8447496 --out report.html
 ```
 
 Snapshot **before** looking at any recommendation — that keeps the record
@@ -92,7 +91,7 @@ python rank.py MID --sort value --top 20
 python rank.py DEF --max-price 5.5 --top 20
 python rank.py MID --no-prior                                  # price-guess players
 python diagnose.py <name|id> --ratings ratings.json --priors priors.json
-python noprior.py --min-price 5.5 --xp xp.csv --top 25 --template
+python prior_gaps.py --xp xp.csv --top 40                      # who is on a price guess
 ```
 
 Wildcard build from scratch:
@@ -109,31 +108,45 @@ python fpl_opt.py --budget 100.8 --projections xp.csv --horizon 5 --ban <id>,<id
 ## D. Maintenance
 
 **`european.json`** — midweek fixtures the FPL API cannot see. Update when UEFA
-publishes a round, roughly monthly. Add Carabao Cup rounds too; cup rotation is
+publishes a round, roughly monthly. Add Carabao Cup rounds too (`"comp": "EFL"`); cup rotation is
 heavier than European rotation. Only fill in rounds near an upcoming deadline —
 a stale entry reads as fact.
+
+**`availability.json`** — gameweeks a player was injured or suspended, so the
+minutes model doesn't read an injury as being dropped. Refresh every few weeks:
+
+```powershell
+python absences.py --xp xp.csv --top 30 --write availability.new.json
+# read the EXISTING and NEW tables, then leave out what you couldn't verify:
+python absences.py --xp xp.csv --top 30 --write availability.new.json --skip 6,429
+Move-Item -Force availability.new.json availability.json
+```
+
+STALE rows are entries missing a later absence; `--write` extends them. Keep
+verified entries all season — the start rate is a season total, so deleting an
+old correct entry understates the player again. Delete only if he was dropped.
 
 **`priors.json`** — foreign-league seasons for players with no Premier League
 history. The code refuses an entry for anyone who already has FPL data. Pull
 numbers from FBref or Transfermarkt; never invent them.
 
-**`advanced.csv`** — Understat npxG, xA, shots, key passes.
-
 ```powershell
-python advanced.py --out advanced.csv
-python advanced.py --offline --raw understat_raw.csv --out advanced.csv
+python prior_gaps.py --xp xp.csv --top 40    # who is on a price guess, ranked by xP
 ```
 
-Nothing in the model consumes it. Two tests found no measurable gain over
-FPL's own xG+xA, so it exists for research and for re-testing once the sample
-is larger.
+Covers signings from abroad and promoted-club players up from the Championship
+(`"league": "championship"`, x0.60).
+
+**Understat (removed Dec 2026).** `advanced.py` and `test_advanced.py` found no
+gain over FPL's own xG+xA in two tests, and Understat stopped serving data in
+November. Both are in git history if a source comes back.
 
 ---
 
 ## E. Tests
 
 ```powershell
-foreach ($t in "test_proj","test_minutes","test_priors","test_ratings","test_backtest","test_fpl","test_watch","test_draft") { python "$t.py" > $null; if ($?) { "$t PASS" } else { "$t FAIL" } }
+foreach ($t in "test_proj","test_minutes","test_priors","test_ratings","test_backtest","test_fpl","test_watch","test_draft","test_absences") { python "$t.py" > $null; if ($?) { "$t PASS" } else { "$t FAIL" } }
 ```
 
 Model-question tests, to re-run as the sample grows:
@@ -141,7 +154,6 @@ Model-question tests, to re-run as the sample grows:
 ```powershell
 python test_defcon.py --ratings ratings.json    # fixture effect on DefCon — POSITIVE, now in the model
 python test_form.py                             # form vs xP — form was WORSE
-python test_advanced.py                         # Understat vs FPL xG/xA — no difference
 python test_minutes_cal.py                      # p_start calibration — clean
 ```
 
@@ -152,8 +164,8 @@ git push
 ```
 
 Commit `history/` — the snapshots and outcomes are the evaluation record and
-cannot be regenerated. `xp.csv`, `ratings.json`, `squad.json` and `report.html`
-are gitignored.
+cannot be regenerated. `xp.csv`, `ratings.json`, `squad.json` and scratch
+`xp_*.csv` / `*.new.json` files are gitignored.
 
 ---
 
@@ -193,5 +205,6 @@ are gitignored.
 - **A recommendation that survives many model revisions is not thereby
   confirmed** if none of those revisions touched the flawed component.
 - Players with no prior season run on a price guess — about half the pool.
-  `watch.py` flags them. Their underlying can be strong (Kostoulas, Belloumi);
-  check Understat before dismissing them.
+  `watch.py` flags them and `prior_gaps.py` ranks them. Their underlying can be
+  strong (Kostoulas, Belloumi); add a sourced priors.json entry rather than
+  dismissing them.

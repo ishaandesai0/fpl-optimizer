@@ -1,11 +1,13 @@
-﻿__pycache__/
-*.pyc
+# environment
 .venv/
+__pycache__/
+*.pyc
+downloaded_files/
+
+# regenerated every run — history/ is the permanent record, commit that
 xp.csv
+xp_*.csv
 ratings.json
 squad.json
-
-downloaded_files/
-cmp.py
-.env
-*.env
+*.new.json
+*.html
